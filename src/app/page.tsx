@@ -24,7 +24,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Dialog, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 const Home = () => {
   return (
@@ -57,19 +63,30 @@ const Home = () => {
           </div>
 
           <div className="mt-4 border-b-1 ">
+            
             <div className="h-14 flex justify-between items-center border-t-1">
               <div className="w-1 h-full bg-green-300"></div>
               <p className="flex-1 px-2 text-sm">Estudar React</p>
               <div className="flex gap-2 items-center">
-                <SquarePen size={16} className="cursor-pointer" />
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <SquarePen size={16} className="cursor-pointer" />
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                      <DialogTitle>Editar tarefa</DialogTitle>
+                    </DialogHeader>
+
+                    <div className="flex gap-2">
+                      <Input placeholder="Editar Tarefa" />
+                      <Button className="cursor-pointer">Editar</Button>
+                    </div>
+                  </DialogContent>
+                </Dialog>
                 <Trash size={16} className="cursor-pointer" />
               </div>
             </div>
           </div>
-
-          <Dialog>
-            <DialogTrigger>Abrir</DialogTrigger>
-          </Dialog>
 
           <div className="flex justify-between mt-4">
             <div className="flex gap-2 items-center">
